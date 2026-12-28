@@ -1,0 +1,1496 @@
+/* =========================================================
+   INTERNET SEM CILADAS
+   Folha de estilos principal — style.css
+   ========================================================= */
+
+/* 1. Configurações gerais */
+:root {
+    --azul: #17365d;
+    --azul-escuro: #102844;
+    --azul-medio: #24558c;
+    --azul-claro: #eaf2fb;
+    --verde: #16845b;
+    --texto: #263445;
+    --texto-suave: #64748b;
+    --fundo: #f5f8fc;
+    --branco: #ffffff;
+    --borda: #dce5ef;
+    --sombra: 0 12px 32px rgba(23, 54, 93, 0.09);
+    --raio: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+    background: var(--fundo);
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+/* 2. Cabeçalho e navegação */
+.topo {
+    width: 100%;
+    min-height: 76px;
+    padding: 14px clamp(20px, 5vw, 72px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: var(--branco);
+    border-bottom: 1px solid var(--borda);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 18px rgba(16, 40, 68, 0.05);
+}
+
+.marca {
+    color: var(--azul);
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.marca strong {
+    color: var(--azul-medio);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(12px, 1.7vw, 24px);
+}
+
+.menu a {
+    color: #43536a;
+    font-size: 0.91rem;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    color: var(--azul-medio);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    border-radius: 10px;
+    padding: 8px 12px;
+    color: var(--azul);
+    background: var(--azul-claro);
+    font-size: 1.5rem;
+}
+
+/* 3. Botões e elementos reutilizáveis */
+.botao {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-weight: 700;
+    text-align: center;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+}
+
+.botao:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #83b8f0;
+    outline-offset: 3px;
+}
+
+.primario {
+    color: var(--branco);
+    background: var(--azul);
+    box-shadow: 0 6px 16px rgba(23, 54, 93, 0.18);
+}
+
+.primario:hover {
+    background: var(--azul-medio);
+}
+
+.secundario {
+    color: var(--azul);
+    background: var(--branco);
+    border-color: rgba(255, 255, 255, 0.75);
+}
+
+.secundario:hover {
+    background: var(--azul-claro);
+}
+
+.secundario-escuro {
+    color: var(--azul);
+    background: var(--branco);
+    border-color: var(--borda);
+}
+
+.secundario-escuro:hover {
+    background: var(--azul-claro);
+}
+
+/* 4. Apresentação inicial */
+.hero {
+    min-height: 570px;
+    padding: 76px clamp(22px, 8vw, 120px);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 48px;
+    overflow: hidden;
+    color: var(--branco);
+    background: linear-gradient(125deg, #102844 0%, #17365d 58%, #28649a 100%);
+}
+
+.hero > div:first-child {
+    max-width: 680px;
+}
+
+.etiqueta {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #4c83b9;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+}
+
+.hero .etiqueta {
+    color: #c7e2ff;
+}
+
+.hero h1 {
+    margin-bottom: 22px;
+    font-size: clamp(2.3rem, 5vw, 4.2rem);
+    line-height: 1.12;
+    letter-spacing: -0.04em;
+}
+
+.hero h1 span {
+    color: #a9d5ff;
+}
+
+.hero p {
+    max-width: 590px;
+    color: #e0ebf7;
+    font-size: 1.1rem;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.hero .slogan {
+    margin-top: 26px;
+    color: #c7e2ff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.hero-visual {
+    min-height: 350px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+}
+
+.orb1 {
+    width: 290px;
+    height: 290px;
+    background: rgba(117, 184, 241, 0.17);
+}
+
+.orb2 {
+    width: 215px;
+    height: 215px;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.escudo {
+    width: 170px;
+    height: 190px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 1;
+    color: #d9edff;
+    font-size: 7rem;
+    filter: drop-shadow(0 15px 20px rgba(0, 0, 0, 0.22));
+}
+
+.escudo b {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    color: #16845b;
+    font-size: 2.4rem;
+    transform: translate(-50%, -50%);
+}
+
+.cartao {
+    position: absolute;
+    z-index: 2;
+    padding: 13px 17px;
+    color: var(--azul-escuro);
+    background: var(--branco);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.c1 {
+    top: 18%;
+    right: 0;
+}
+
+.c2 {
+    bottom: 17%;
+    left: 0;
+}
+
+/* 5. Seções e títulos */
+.secao {
+    width: min(1180px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 82px 0;
+}
+
+.cabecalho {
+    max-width: 760px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.cabecalho h2 {
+    margin-bottom: 12px;
+    color: var(--azul-escuro);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.2;
+}
+
+.cabecalho p {
+    color: var(--texto-suave);
+    font-size: 1.02rem;
+}
+
+/* 6. Cartões de apresentação das aulas */
+.aulas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.aulas article {
+    min-height: 245px;
+    padding: 22px 18px;
+    position: relative;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.aulas article > small {
+    color: #6a94bd;
+    font-weight: 800;
+}
+
+.aulas article > div {
+    margin: 12px 0;
+    font-size: 2rem;
+}
+
+.aulas h3 {
+    margin-bottom: 8px;
+    color: var(--azul);
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+.aulas article p {
+    margin-bottom: 14px;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.status-pronto {
+    color: var(--verde);
+    font-size: 0.76rem;
+}
+
+/* 7. Videoaulas */
+.secao-videoaulas {
+    width: 100%;
+    max-width: none;
+    padding-right: max(20px, calc((100% - 1180px) / 2));
+    padding-left: max(20px, calc((100% - 1180px) / 2));
+    background: #eaf1f8;
+}
+
+.lista-videoaulas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.videoaula {
+    overflow: hidden;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.videoaula-info {
+    padding: 20px 22px 12px;
+}
+
+.videoaula-info span {
+    color: #4c83b9;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.videoaula-info h3 {
+    margin: 5px 0;
+    color: var(--azul);
+    font-size: 1.2rem;
+}
+
+.videoaula-info p {
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+}
+
+.videoaula iframe {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    background: #101820;
+    border-radius: 12px;
+}
+
+/* 8. Desafios interativos */
+.desafios-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.desafio-card {
+    padding: 24px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.desafio-card h3 {
+    margin-bottom: 12px;
+    color: var(--azul);
+    font-size: 1.15rem;
+}
+
+.desafio-card > p {
+    margin-bottom: 18px;
+    color: var(--texto-suave);
+}
+
+.opcoes-desafio {
+    display: grid;
+    gap: 10px;
+}
+
+.opcoes-desafio button {
+    width: 100%;
+    padding: 12px 14px;
+    color: var(--texto);
+    background: #f5f8fc;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    text-align: left;
+    line-height: 1.4;
+    transition: background 0.2s ease, border 0.2s ease;
+}
+
+.opcoes-desafio button:hover {
+    background: var(--azul-claro);
+    border-color: #9bbbdc;
+}
+
+.opcoes-desafio button:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.feedback-desafio {
+    min-height: 28px;
+    margin: 14px 0 0 !important;
+    font-weight: 700;
+}
+
+.placar-desafios {
+    margin-top: 24px;
+    padding: 16px;
+    color: var(--azul);
+    background: var(--azul-claro);
+    border-radius: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* 9. Dicas de segurança */
+.dicas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dicas article {
+    padding: 26px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.dicas article > b {
+    color: #4c83b9;
+    font-size: 1.8rem;
+}
+
+.dicas h3 {
+    margin: 10px 0 6px;
+    color: var(--azul);
+}
+
+.dicas p {
+    color: var(--texto-suave);
+}
+
+/* 10. Avaliação final e progresso */
+.avaliacao-secao {
+    max-width: none;
+    width: 100%;
+    padding-right: 20px;
+    padding-left: 20px;
+    background: #eaf1f8;
+}
+
+.avaliacao-secao > .cabecalho,
+.painel-avaliacao,
+.resultado-avaliacao {
+    width: min(760px, 100%);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.painel-avaliacao {
+    padding: clamp(22px, 5vw, 38px);
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.progresso-topo {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: var(--azul);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 10px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    background: #e7edf4;
+    border-radius: 20px;
+}
+
+#progressoPreenchido {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #24558c, #39a0d8);
+    border-radius: inherit;
+    transition: width 0.3s ease;
+}
+
+.painel-avaliacao h3 {
+    margin-bottom: 22px;
+    color: var(--azul-escuro);
+    font-size: 1.3rem;
+}
+
+.alternativas-avaliacao {
+    display: grid;
+    gap: 12px;
+}
+
+.alternativas-avaliacao button,
+.alternativas-avaliacao label {
+    width: 100%;
+    padding: 14px 16px;
+    color: var(--texto);
+    background: #f7f9fc;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.alternativas-avaliacao button:hover,
+.alternativas-avaliacao label:hover {
+    background: var(--azul-claro);
+    border-color: #9bbbdc;
+}
+
+/* Destaco a alternativa correta e a incorreta após a resposta. */
+.alternativa-avaliacao.correta {
+    background: #e5f5ed;
+    border-color: #16845b;
+    color: #116344;
+}
+
+.alternativa-avaliacao.incorreta {
+    background: #fff0f0;
+    border-color: #cf4b4b;
+    color: #9f2525;
+}
+
+.alternativas-avaliacao button.selecionada,
+.alternativas-avaliacao label.selecionada {
+    background: #e5f0fc;
+    border-color: var(--azul-medio);
+    box-shadow: 0 0 0 2px rgba(36, 85, 140, 0.1);
+}
+
+.aviso-avaliacao {
+    margin: 18px 0;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.botao-proxima {
+    width: 100%;
+}
+
+.botao:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+}
+
+/* 11. Resultado da avaliação — apresentação profissional */
+.resultado-avaliacao {
+    max-width: 980px;
+    margin: 30px auto;
+    padding: clamp(26px, 5vw, 54px);
+    background: linear-gradient(145deg, #ffffff 0%, #f4f8fd 100%);
+    border: 1px solid #dce7f2;
+    border-radius: 24px;
+    box-shadow: 0 18px 48px rgba(23, 54, 93, 0.09);
+    text-align: center;
+}
+
+.resultado-icone {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, #16845b, #21a878);
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(22, 132, 91, 0.2);
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.resultado-etiqueta {
+    display: inline-block;
+    padding: 8px 15px;
+    color: #24558c;
+    background: #e7f0fa;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.resultado-avaliacao h3 {
+    margin: 18px 0 10px;
+    color: #17365d;
+    font-size: clamp(1.65rem, 4vw, 2.35rem);
+    line-height: 1.2;
+}
+
+.resultado-descricao {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #64748b;
+    font-size: 1.04rem;
+    line-height: 1.7;
+}
+
+.mensagem-resultado {
+    max-width: 680px;
+    margin: 22px auto;
+    color: #52657d;
+    line-height: 1.7;
+}
+
+.cartao-pontuacao {
+    width: 100%;
+    max-width: 660px;
+    margin: 30px auto 24px;
+    padding: clamp(22px, 4vw, 34px);
+    background: #edf4fb;
+    border: 1px solid #d4e3f2;
+    border-radius: 20px;
+}
+
+.pontuacao-legenda {
+    color: #24558c;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.pontuacao-metricas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.metrica-principal,
+.metrica-percentual {
+    min-width: 0;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid #dce7f2;
+    border-radius: 15px;
+}
+
+.nota-final {
+    margin: 0;
+    color: #24558c;
+    font-size: clamp(2.3rem, 6vw, 3.5rem);
+    font-weight: 850;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.metrica-percentual strong {
+    color: #16845b;
+    font-size: clamp(2.3rem, 6vw, 3.5rem);
+    font-weight: 850;
+    line-height: 1.1;
+}
+
+.metrica-descricao {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.pontuacao-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    color: #116344;
+    background: #e5f5ed;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 750;
+}
+
+.resultado-avaliacao.reprovado .resultado-icone {
+    background: linear-gradient(135deg, #b54747, #d86666);
+    box-shadow: 0 8px 20px rgba(181, 71, 71, 0.18);
+}
+
+.resultado-avaliacao.reprovado .metrica-percentual strong {
+    color: #b54747;
+}
+
+.resultado-avaliacao.reprovado .pontuacao-status {
+    color: #922f35;
+    background: #fff0f0;
+}
+
+.campo-nome-certificado {
+    max-width: 500px;
+    margin: 24px auto;
+    text-align: left;
+}
+
+.campo-nome-certificado label,
+.campo-form label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--azul-escuro);
+    font-weight: 700;
+}
+
+.campo-nome-certificado input,
+.campo-form input,
+.campo-form textarea {
+    width: 100%;
+    padding: 13px 14px;
+    color: var(--texto);
+    background: var(--branco);
+    border: 1px solid #cbd7e4;
+    border-radius: 9px;
+}
+
+.campo-nome-certificado small {
+    display: block;
+    margin-top: 6px;
+    color: var(--texto-suave);
+}
+
+.acoes-resultado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.resultado-rodape {
+    margin-top: 30px;
+    padding-top: 18px;
+    color: var(--azul);
+    border-top: 1px solid var(--borda);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.resultado-rodape span {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 0.82rem;
+    font-weight: 400;
+}
+
+/* 12. Formulário para avaliar o curso */
+.avaliar-curso-secao {
+    max-width: 900px;
+}
+
+.form-avaliacao-curso {
+    padding: clamp(22px, 5vw, 36px);
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.campo-form {
+    margin-bottom: 22px;
+}
+
+.campo-form textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.campo-nota {
+    margin: 0 0 24px;
+    padding: 18px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.campo-nota legend {
+    padding: 0 8px;
+    color: var(--azul-escuro);
+    font-weight: 700;
+}
+
+.opcoes-nota {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.opcoes-nota label {
+    position: relative;
+    cursor: pointer;
+}
+
+.opcoes-nota input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opcoes-nota label span {
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 4px;
+    background: #f7f9fc;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.opcoes-nota label:has(input:checked) span {
+    background: var(--azul-claro);
+    border-color: var(--azul-medio);
+    box-shadow: 0 0 0 2px rgba(36, 85, 140, 0.12);
+}
+
+.opcoes-nota small {
+    color: var(--texto-suave);
+    font-size: 0.72rem;
+}
+
+.retorno-avaliacao-curso {
+    margin-top: 14px;
+    color: var(--verde);
+    font-weight: 700;
+}
+
+.aviso-privacidade-avaliacao {
+    margin-top: 16px;
+    color: var(--texto-suave);
+    font-size: 0.82rem;
+}
+
+/* 13. Rodapé */
+footer {
+    padding: 38px 20px;
+    color: #e5eef8;
+    background: var(--azul-escuro);
+    text-align: center;
+}
+
+footer b {
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+}
+
+footer p {
+    margin-top: 8px;
+    color: #c6d5e5;
+}
+
+footer small {
+    display: block;
+    margin-top: 8px;
+    color: #aebfd2;
+}
+
+.slogan-rodape {
+    font-weight: 700;
+}
+
+/* 14. Ajustes de acessibilidade */
+[hidden] {
+    display: none !important;
+}
+
+/* 15. Adaptação para tablets */
+@media (max-width: 1050px) {
+    .topo {
+        flex-wrap: wrap;
+    }
+
+    .menu {
+        gap: 12px;
+    }
+
+    .menu a {
+        font-size: 0.82rem;
+    }
+
+    .aulas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding-right: 6vw;
+        padding-left: 6vw;
+    }
+}
+
+/* 16. Adaptação para celulares */
+@media (max-width: 760px) {
+    html {
+        scroll-padding-top: 72px;
+    }
+
+    .topo {
+        min-height: 66px;
+        padding: 12px 18px;
+    }
+
+    .marca {
+        font-size: 0.95rem;
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .menu {
+        width: 100%;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 0 4px;
+    }
+
+    .menu.ativo {
+        display: flex;
+    }
+
+    .menu a {
+        padding: 11px 8px;
+        border-top: 1px solid var(--borda);
+        font-size: 0.95rem;
+    }
+
+    .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 58px 24px 42px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.15rem, 10vw, 3.2rem);
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .hero-visual {
+        min-height: 270px;
+    }
+
+    .orb1 {
+        width: 230px;
+        height: 230px;
+    }
+
+    .orb2 {
+        width: 170px;
+        height: 170px;
+    }
+
+    .escudo {
+        font-size: 5.5rem;
+    }
+
+    .cartao {
+        font-size: 0.78rem;
+    }
+
+    .c1 {
+        right: 2%;
+    }
+
+    .c2 {
+        left: 1%;
+    }
+
+    .secao {
+        padding-top: 58px;
+        padding-bottom: 58px;
+    }
+
+    .aulas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lista-videoaulas,
+    .desafios-grid,
+    .dicas {
+        grid-template-columns: 1fr;
+    }
+
+    .opcoes-nota {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .opcoes-nota label:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 440px) {
+    .marca {
+        font-size: 0.82rem;
+    }
+
+    .acoes {
+        flex-direction: column;
+    }
+
+    .acoes .botao {
+        width: 100%;
+    }
+
+    .aulas {
+        grid-template-columns: 1fr;
+    }
+
+    .aulas article {
+        min-height: auto;
+    }
+
+    .progresso-topo {
+        font-size: 0.8rem;
+    }
+
+    .acoes-resultado {
+        flex-direction: column;
+    }
+
+    .acoes-resultado .botao {
+        width: 100%;
+    }
+
+    .campo-nota {
+        padding: 12px;
+    }
+
+    .opcoes-nota {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* 17. Impressão da página principal */
+@media print {
+    .topo,
+    .menu-toggle,
+    footer {
+        display: none !important;
+    }
+
+    body {
+        background: #ffffff;
+    }
+
+    .secao,
+    .hero {
+        break-inside: avoid;
+    }
+}
+
+
+/* =========================================================
+   ACABAMENTO VISUAL — DESAFIOS E CUIDADOS IMPORTANTES
+   ========================================================= */
+
+/* Desafios apresentados um abaixo do outro, como uma sequência prática. */
+.desafios-secao {
+    background: #f5f8fc;
+}
+
+.desafios-secao .cabecalho p {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.desafios-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.desafio-card.desafio-detalhado {
+    padding: clamp(24px, 4vw, 42px);
+    background: #ffffff;
+    border: 1px solid #dce5ef;
+    border-radius: 20px;
+    box-shadow: 0 14px 34px rgba(23, 54, 93, 0.07);
+}
+
+.numero-desafio {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #24558c;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.desafio-detalhado h3 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 22px;
+    color: #17365d;
+    font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+}
+
+.mensagem-cilada {
+    margin: 0 0 22px;
+    padding: 20px 24px;
+    background: #e8f3fa;
+    border-left: 5px solid #2676bd;
+    border-radius: 12px;
+    color: #29445f;
+}
+
+.mensagem-cilada strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #17365d;
+}
+
+.mensagem-cilada p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.pergunta-desafio {
+    margin: 0 0 14px;
+    color: #263445;
+    font-weight: 700;
+}
+
+.desafio-detalhado .opcoes-desafio {
+    gap: 10px;
+}
+
+.desafio-detalhado .opcoes-desafio button {
+    min-height: 54px;
+    padding: 14px 18px;
+    background: #f7f9fc;
+    border: 1px solid #dce5ef;
+    border-radius: 11px;
+    color: #263445;
+    text-align: left;
+    line-height: 1.5;
+    transition: background 0.18s ease, border-color 0.18s ease,
+                transform 0.18s ease;
+}
+
+.desafio-detalhado .opcoes-desafio button:hover:not(:disabled) {
+    background: #edf5fc;
+    border-color: #8eb6dc;
+    transform: translateX(2px);
+}
+
+.desafio-detalhado .opcoes-desafio button:focus-visible {
+    outline: 3px solid #8eb6dc;
+    outline-offset: 2px;
+}
+
+.desafio-detalhado .opcoes-desafio button:disabled {
+    opacity: 1;
+}
+
+.desafio-detalhado .opcoes-desafio button.correta {
+    color: #116344;
+    background: #eaf7f0;
+    border-color: #5ab58a;
+    font-weight: 700;
+}
+
+.desafio-detalhado .opcoes-desafio button.incorreta {
+    color: #922f35;
+    background: #fff0f0;
+    border-color: #df969a;
+}
+
+.desafio-detalhado .feedback-desafio {
+    margin-top: 16px !important;
+    padding: 0;
+}
+
+.placar-desafios {
+    max-width: 1120px;
+    margin: 24px auto 0;
+    padding: 18px 22px;
+    border: 1px solid #d7e6f4;
+    border-radius: 12px;
+}
+
+/* Dicas com cartões limpos e destaque vertical azul-ciano. */
+.dicas-secao {
+    background: linear-gradient(180deg, #eaf3fa 0%, #ffffff 42%);
+}
+
+.dicas-secao .cabecalho {
+    margin-bottom: 44px;
+}
+
+.dicas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.dicas article {
+    min-height: 190px;
+    padding: 24px 26px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 0;
+    border-left: 5px solid #22a6c7;
+    border-radius: 4px 14px 14px 4px;
+    box-shadow: 0 10px 28px rgba(23, 54, 93, 0.06);
+}
+
+.dicas article b {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: #24558c;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+}
+
+.dicas article h3 {
+    margin: 0 0 10px;
+    color: #17365d;
+    font-size: 1.18rem;
+}
+
+.dicas article p {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+    .desafio-card.desafio-detalhado {
+        padding: 22px 18px;
+    }
+
+    .mensagem-cilada {
+        padding: 16px;
+    }
+
+    .dicas {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .dicas article {
+        min-height: auto;
+    }
+}
+
+
+/* Resultado da avaliação em telas menores */
+@media (max-width: 560px) {
+    .resultado-avaliacao {
+        padding: 26px 16px;
+        border-radius: 18px;
+    }
+
+    .pontuacao-metricas {
+        grid-template-columns: 1fr;
+    }
+
+    .metrica-principal,
+    .metrica-percentual {
+        padding: 18px 10px;
+    }
+}
+
+
+/* Eu uso estas cores para deixar claro quando a resposta está certa ou errada. */
+.opcoes-desafio button.correta:disabled,
+.desafio-detalhado .opcoes-desafio button.correta:disabled,
+.alternativas-avaliacao button.correta:disabled {
+    color: #176b4b !important;
+    background: #eaf7f0 !important;
+    border: 1px solid #8bc9a8 !important;
+    opacity: 1 !important;
+    font-weight: 700;
+}
+
+.opcoes-desafio button.incorreta:disabled,
+.desafio-detalhado .opcoes-desafio button.incorreta:disabled,
+.alternativas-avaliacao button.incorreta:disabled {
+    color: #a33b42 !important;
+    background: #fff0f0 !important;
+    border: 1px solid #e7a5a8 !important;
+    opacity: 1 !important;
+    font-weight: 600;
+}
+
+/* Eu deixo a mensagem de erro em vermelho suave, sem esconder o texto. */
+.feedback-desafio.incorreto,
+.aviso-avaliacao.incorreto {
+    color: #a33b42 !important;
+    background: #fff0f0;
+    border: 1px solid #f0c5c7;
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-weight: 700;
+    opacity: 1 !important;
+}
+
+.feedback-desafio.correto,
+.aviso-avaliacao.correto {
+    color: #176b4b !important;
+    background: #eaf7f0;
+    border: 1px solid #b8dfc9;
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-weight: 700;
+    opacity: 1 !important;
+}
+
+/* Eu mantenho as alternativas legíveis mesmo depois de desativá-las. */
+.alternativas-avaliacao button:disabled,
+.opcoes-desafio button:disabled {
+    opacity: 1 !important;
+    cursor: default;
+}
+
+/* Eu apresento as opiniões compartilhadas em cartões claros e organizados. */
+.painel-opinioes {
+    margin-top: 34px;
+    padding-top: 28px;
+    border-top: 1px solid var(--borda);
+}
+.cabecalho-opinioes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+.cabecalho-opinioes h3 {
+    margin: 7px 0;
+    color: var(--azul-escuro);
+    font-size: clamp(1.2rem, 3vw, 1.55rem);
+}
+.cabecalho-opinioes p { margin: 0; color: var(--texto-suave); }
+.botao-atualizar {
+    padding: 10px 16px;
+    border: 1px solid var(--azul-medio);
+    border-radius: 9px;
+    color: var(--azul-escuro);
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+.botao-atualizar:hover { background: var(--azul-claro); }
+.resumo-opinioes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+.resumo-opinioes div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: #f7f9fc;
+}
+.resumo-opinioes strong { color: var(--azul-escuro); font-size: 1.45rem; }
+.resumo-opinioes span { color: var(--texto-suave); font-size: .88rem; }
+.status-opinioes { color: var(--texto-suave); font-size: .92rem; }
+.status-opinioes.erro { color: #a33b42; }
+.lista-opinioes { display: grid; gap: 12px; }
+.opiniao-card {
+    padding: 17px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: #fff;
+}
+.opiniao-topo { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.opiniao-topo strong { color: var(--azul-escuro); }
+.opiniao-topo time { color: var(--texto-suave); font-size: .82rem; }
+.opiniao-estrelas { margin: 8px 0; color: #d99b18; letter-spacing: 2px; font-size: 1.15rem; }
+.opiniao-card p { margin: 0; color: var(--texto); line-height: 1.6; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+    .resumo-opinioes { grid-template-columns: 1fr 1fr; }
+    .cabecalho-opinioes { align-items: flex-start; }
+}

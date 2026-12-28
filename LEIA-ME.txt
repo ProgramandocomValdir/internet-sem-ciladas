@@ -1,0 +1,25 @@
+INTERNET SEM CILADAS — VERSÃO PARA PUBLICAÇÃO NO GITHUB PAGES
+
+ESTRUTURA
+- index.html: página principal e incorporação das cinco videoaulas.
+- css/style.css: aparência e layout responsivo.
+- js/script.js: menu, desafios, avaliação final e certificado.
+- js/config.js: URL e chave publicável do Supabase.
+- js/avaliacoes-compartilhadas.js: envio e exibição das avaliações públicas.
+
+VIDEOAULAS
+As cinco aulas estão hospedadas no YouTube como vídeos não listados e incorporadas diretamente na página.
+Não é necessário colocar arquivos MP4 no repositório. A pasta videos/ está ignorada pelo Git.
+
+SUPABASE
+A página usa a chave publicável configurada em js/config.js. Mantenha a proteção RLS ativada
+na tabela avaliacoes_curso e permita somente as operações públicas necessárias (SELECT e INSERT).
+Nunca coloque chaves secret ou service_role no código do navegador.
+
+COMO TESTAR
+Abra index.html em um navegador com acesso à Internet. Teste os cinco players, os desafios,
+a avaliação final, o certificado e o formulário de opiniões.
+
+PUBLICAÇÃO
+Envie os arquivos desta pasta ao repositório GitHub e ative GitHub Pages usando a branch main
+na raiz do repositório.

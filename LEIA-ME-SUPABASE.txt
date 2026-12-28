@@ -1,0 +1,13 @@
+CONFIGURAÇÃO DO SUPABASE — INTERNET SEM CILADAS
+
+O arquivo js/config.js contém a URL do projeto e uma chave publicável (sb_publishable_).
+Essa chave pode ser usada no navegador, desde que a segurança da tabela seja garantida por RLS.
+
+Confira no painel do Supabase:
+1. A tabela utilizada chama-se avaliacoes_curso.
+2. Row Level Security (RLS) está ativada.
+3. Existe uma política que permite SELECT público para exibir as opiniões.
+4. Existe uma política que permite INSERT público para receber avaliações.
+5. Não use chave secret nem service_role no site.
+
+As avaliações enviadas ficam visíveis aos visitantes do minicurso, conforme a finalidade do projeto.
