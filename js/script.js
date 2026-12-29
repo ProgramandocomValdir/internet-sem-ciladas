@@ -1,33 +1,31 @@
 // =============================================================
 // INTERNET SEM CILADAS — JAVASCRIPT PRINCIPAL
-// Aqui eu organizo as interações do minicurso: menu, desafios,
-// avaliação final, certificado e formulário de opinião.
+// Aqui organizo as funções e interações do meu minicurso.
 // =============================================================
 
-// Espero o HTML carregar para garantir que todos os elementos
-// que vou utilizar já estejam disponíveis na página.
+// Espero o HTML carregar antes de executar as funções.
 document.addEventListener("DOMContentLoaded", function () {
 
     // =====================================================
     // 1. MENU RESPONSIVO
     // =====================================================
 
-    // Primeiro, localizo o botão e o menu de navegação.
+    // Localizo o botão e o menu de navegação.
     const botaoMenu = document.querySelector(".menu-toggle");
     const menu = document.querySelector(".menu");
 
-    // Só adiciono os eventos se os dois elementos existirem.
+    // Verifico se os dois elementos existem.
     if (botaoMenu && menu) {
 
-        // Quando clico no botão, mostro ou escondo as opções do menu.
+        // Abro ou fecho o menu quando clico no botão.
         botaoMenu.addEventListener("click", function () {
             const menuEstaAberto = menu.classList.toggle("ativo");
 
-            // Atualizo este atributo para ajudar leitores de tela.
+            // Atualizo o estado do botão.
             botaoMenu.setAttribute("aria-expanded", String(menuEstaAberto));
         });
 
-        // Quando uma opção é escolhida, fecho o menu no celular.
+        // Fecho o menu quando seleciono uma opção.
         menu.querySelectorAll("a").forEach(function (link) {
             link.addEventListener("click", function () {
                 menu.classList.remove("ativo");
@@ -41,15 +39,15 @@ document.addEventListener("DOMContentLoaded", function () {
     // 2. DESAFIOS INTERATIVOS
     // =====================================================
 
-    // Aqui seleciono os cartões dos desafios e o local do placar.
+    // Localizo os desafios e o espaço do placar.
     const desafios = document.querySelectorAll(".desafio-card");
     const placarDesafios = document.querySelector("#placarDesafios");
 
-    // Estas variáveis guardam o desempenho nos desafios práticos.
+    // Contabilizo os acertos e as respostas.
     let acertosDesafios = 0;
     let desafiosRespondidos = 0;
 
-    // Percorro cada cartão para configurar suas alternativas.
+    // Configuro cada desafio.
     desafios.forEach(function (cartao) {
         const respostaCorreta = cartao.dataset.resposta;
         const opcoes = cartao.querySelectorAll("[data-opcao]");
@@ -58,26 +56,26 @@ document.addEventListener("DOMContentLoaded", function () {
         opcoes.forEach(function (opcao) {
             opcao.addEventListener("click", function () {
 
-                // Não deixo a mesma pessoa responder duas vezes ao mesmo desafio.
+                // Impedo que o mesmo desafio seja respondido novamente.
                 if (cartao.dataset.respondido === "sim") {
                     return;
                 }
 
-                // Registro que este desafio já foi respondido.
                 cartao.dataset.respondido = "sim";
 
-                // Eu verifico se a resposta escolhida está correta.
+                // Comparo a resposta escolhida com a correta.
                 const respostaEscolhida = opcao.dataset.opcao;
                 const acertou = respostaEscolhida === respostaCorreta;
 
-                // Desativo as opções e marco visualmente a resposta escolhida.
+                // Desativo as opções depois da resposta.
                 opcoes.forEach(function (botao) {
                     botao.disabled = true;
                     botao.classList.remove("correta", "incorreta");
                 });
+
                 opcao.classList.add(acertou ? "correta" : "incorreta");
 
-                // Eu mostro a alternativa correta em verde quando há um erro.
+                // Destaco a resposta correta quando há um erro.
                 if (!acertou) {
                     opcoes.forEach(function (botao) {
                         if (botao.dataset.opcao === respostaCorreta) {
@@ -86,19 +84,23 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
                 }
 
-                // Mostro um retorno verde para acerto e vermelho suave para erro.
+                // Mostro uma mensagem de acordo com a resposta.
                 if (acertou) {
                     acertosDesafios++;
+
                     if (feedback) {
                         feedback.textContent = "Muito bem! Você acertou.";
                         feedback.className = "feedback-desafio correto";
                     }
+
                 } else if (feedback) {
-                    feedback.textContent = "Resposta incorreta. Observe a orientação de segurança.";
+                    feedback.textContent =
+                        "Resposta incorreta. Observe a orientação de segurança.";
+
                     feedback.className = "feedback-desafio incorreto";
                 }
 
-                // Atualizo o total de desafios respondidos e o placar.
+                // Atualizo o placar dos desafios.
                 desafiosRespondidos++;
 
                 if (placarDesafios) {
@@ -115,7 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // 3. AVALIAÇÃO FINAL DO MINI-CURSO
     // =====================================================
 
-    // Primeiro localizo os elementos que mostram as perguntas e o progresso.
+    // Localizo os elementos da avaliação.
     const painelAvaliacao = document.querySelector("#painelAvaliacao");
     const resultadoAvaliacao = document.querySelector("#resultadoAvaliacao");
     const numeroQuestao = document.querySelector("#numeroQuestao");
@@ -126,7 +128,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const avisoAvaliacao = document.querySelector("#avisoAvaliacao");
     const botaoProxima = document.querySelector("#proximaQuestao");
 
-    // Também localizo os elementos que aparecem quando a avaliação termina.
+    // Localizo os elementos do resultado.
     const tituloResultado = document.querySelector("#tituloResultado");
     const notaFinal = document.querySelector("#notaFinal");
     const mensagemFinal = document.querySelector("#mensagemFinal");
@@ -134,8 +136,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const botaoRefazer = document.querySelector("#refazerAvaliacao");
     const campoNomeCertificado = document.querySelector("#nomeCertificado");
 
-    // Estas são as dez perguntas do minicurso.
-    // Em "correta", uso 0 para a primeira opção, 1 para a segunda e 2 para a terceira.
+
+    // Aqui cadastro as dez perguntas do meu minicurso.
+    // O número em "correta" indica a posição da resposta certa.
     const perguntas = [
         {
             pergunta: "Qual atitude ajuda a proteger suas contas na internet?",
@@ -229,35 +232,35 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     ];
 
-    // Estas variáveis acompanham a pergunta atual e os acertos do participante.
+
+    // Controlo a pergunta atual e a quantidade de acertos.
     let perguntaAtual = 0;
     let acertosAvaliacao = 0;
     let perguntaRespondida = false;
 
 
-    // -----------------------------------------------------
+    // =====================================================
     // FUNÇÃO: MOSTRAR PERGUNTA
-    // -----------------------------------------------------
+    // =====================================================
 
-    // Esta função monta na tela a pergunta e suas alternativas.
+    // Exibo a pergunta e suas alternativas na tela.
     function mostrarPergunta() {
 
-        // Antes de continuar, confirmo se os elementos necessários existem.
+        // Confiro se os elementos necessários existem.
         if (!painelAvaliacao || !perguntaAvaliacao || !alternativasAvaliacao) {
             console.error("Não encontrei os elementos da avaliação no HTML. Confira os IDs.");
             return;
         }
 
-        // Pego os dados da pergunta que será exibida.
         const questao = perguntas[perguntaAtual];
 
-        // Mostro ao participante em qual pergunta ele está.
+        // Mostro o número da questão.
         if (numeroQuestao) {
             numeroQuestao.textContent =
                 "Questão " + (perguntaAtual + 1) + " de " + perguntas.length;
         }
 
-        // Calculo e atualizo a porcentagem da barra de progresso.
+        // Atualizo a barra de progresso.
         const progresso = ((perguntaAtual + 1) / perguntas.length) * 100;
 
         if (porcentagemProgresso) {
@@ -268,53 +271,58 @@ document.addEventListener("DOMContentLoaded", function () {
             progressoPreenchido.style.width = progresso + "%";
         }
 
-        // Insiro o texto da pergunta e limpo as alternativas anteriores.
+        // Mostro a pergunta e limpo as alternativas anteriores.
         perguntaAvaliacao.textContent = questao.pergunta;
         alternativasAvaliacao.innerHTML = "";
 
-        // Cada nova pergunta começa aguardando uma resposta.
         perguntaRespondida = false;
 
+        // Exibo uma orientação para o participante.
         if (avisoAvaliacao) {
-            avisoAvaliacao.textContent = "Selecione uma alternativa para continuar.";
+            avisoAvaliacao.textContent =
+                "Selecione uma alternativa para continuar.";
+
             avisoAvaliacao.className = "aviso-avaliacao";
         }
 
-        // O botão de avançar fica bloqueado até a pessoa escolher uma opção.
+        // Bloqueio o botão até que uma resposta seja escolhida.
         if (botaoProxima) {
             botaoProxima.disabled = true;
+
             botaoProxima.textContent =
                 perguntaAtual === perguntas.length - 1
                     ? "Ver resultado"
                     : "Próxima questão";
         }
 
-        // Crio um botão para cada alternativa cadastrada na pergunta.
+        // Crio os botões das alternativas.
         questao.alternativas.forEach(function (alternativa, indice) {
+
             const botao = document.createElement("button");
+
             botao.type = "button";
             botao.className = "alternativa-avaliacao";
             botao.textContent = alternativa;
 
-            // Coloco a alternativa dentro da área reservada no HTML.
             alternativasAvaliacao.appendChild(botao);
 
-            // Quando a pessoa escolhe, verifico se a opção está correta.
+            // Verifico a resposta selecionada.
             botao.addEventListener("click", function () {
 
-                // Bloqueio novas respostas para a mesma pergunta.
                 if (perguntaRespondida) {
                     return;
                 }
 
                 perguntaRespondida = true;
 
-                // Desativo todas as opções para evitar alteração da resposta.
+                // Desativo todas as alternativas.
                 alternativasAvaliacao.querySelectorAll("button").forEach(function (item) {
                     item.disabled = true;
                 });
 
+                // Verifico se a resposta está correta.
                 if (indice === questao.correta) {
+
                     acertosAvaliacao++;
                     botao.classList.add("correta");
 
@@ -322,21 +330,24 @@ document.addEventListener("DOMContentLoaded", function () {
                         avisoAvaliacao.textContent = "Parabéns! Você acertou.";
                         avisoAvaliacao.className = "aviso-avaliacao correto";
                     }
+
                 } else {
+
                     botao.classList.add("incorreta");
 
-                    // Também destaco qual era a alternativa correta.
+                    // Destaco a alternativa correta.
                     const botoes = alternativasAvaliacao.querySelectorAll("button");
                     botoes[questao.correta].classList.add("correta");
 
                     if (avisoAvaliacao) {
                         avisoAvaliacao.textContent =
                             "Resposta incorreta. Confira a alternativa destacada em verde.";
+
                         avisoAvaliacao.className = "aviso-avaliacao incorreto";
                     }
                 }
 
-                // Depois da resposta, libero o botão para continuar.
+                // Libero o botão para avançar.
                 if (botaoProxima) {
                     botaoProxima.disabled = false;
                 }
@@ -345,20 +356,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // -----------------------------------------------------
+    // =====================================================
     // FUNÇÃO: FINALIZAR AVALIAÇÃO
-    // -----------------------------------------------------
+    // =====================================================
 
-    // Esta função calcula a nota e apresenta o resultado final.
+    // Calculo a nota e mostro o resultado.
     function finalizarAvaliacao() {
+
         const porcentagem = Math.round(
             (acertosAvaliacao / perguntas.length) * 100
         );
 
-        // A aprovação exige pelo menos 70% de acertos.
+        // Defino a aprovação com pelo menos 70% de acertos.
         const aprovado = porcentagem >= 70;
 
-        // Escondo as perguntas e mostro o painel de resultado.
+        // Escondo as perguntas e mostro o resultado.
         if (painelAvaliacao) {
             painelAvaliacao.hidden = true;
         }
@@ -367,26 +379,29 @@ document.addEventListener("DOMContentLoaded", function () {
             resultadoAvaliacao.hidden = false;
         }
 
-        // Atualizo o título de acordo com o desempenho.
+        // Atualizo o título de acordo com a nota.
         if (tituloResultado) {
             tituloResultado.textContent = aprovado
                 ? "Parabéns! Você foi aprovado!"
                 : "Continue estudando!";
         }
 
-        // Mostro os acertos e o percentual em uma única frase.
-        // Assim evito duplicar o /100 caso o HTML tenha uma nota fixa ao lado.
+        // Mostro a quantidade de respostas corretas.
         if (notaFinal) {
             notaFinal.textContent =
                 acertosAvaliacao + "/" + perguntas.length;
         }
 
+        // Apresento o percentual final.
         const percentualFinal = document.querySelector("#percentualFinal");
+
         if (percentualFinal) {
             percentualFinal.textContent = porcentagem + "%";
         }
 
+        // Mostro se o participante foi aprovado.
         const statusPontuacao = document.querySelector("#pontuacaoStatus");
+
         if (statusPontuacao) {
             statusPontuacao.textContent = aprovado
                 ? "✓ Aprovado — pontuação mínima alcançada"
@@ -397,32 +412,35 @@ document.addEventListener("DOMContentLoaded", function () {
             resultadoAvaliacao.classList.toggle("reprovado", !aprovado);
         }
 
+        // Atualizo o ícone do resultado.
         const iconeResultado = resultadoAvaliacao
             ? resultadoAvaliacao.querySelector(".resultado-icone span")
             : null;
+
         if (iconeResultado) {
             iconeResultado.textContent = aprovado ? "✓" : "!";
         }
 
-        // Apresento uma orientação de acordo com a aprovação.
+        // Mostro uma orientação de acordo com o resultado.
         if (mensagemFinal) {
             mensagemFinal.textContent = aprovado
                 ? "Você concluiu a avaliação e atingiu a pontuação necessária para receber seu certificado."
                 : "Você precisa alcançar pelo menos 70% de acertos. Revise as aulas e tente novamente.";
         }
 
-        // Só permito emitir o certificado quando a pessoa é aprovada.
+        // Libero o certificado somente para quem foi aprovado.
         if (botaoCertificado) {
             botaoCertificado.hidden = !aprovado;
         }
 
-        // O campo de nome também só aparece para quem foi aprovado.
+        // Mostro o campo de nome somente para quem foi aprovado.
         const areaNomeCertificado = document.querySelector(".campo-nome-certificado");
+
         if (areaNomeCertificado) {
             areaNomeCertificado.hidden = !aprovado;
         }
 
-        // Guardo o resultado neste navegador para manter um histórico local.
+        // Guardo o resultado no navegador.
         const resultado = {
             acertos: acertosAvaliacao,
             total: perguntas.length,
@@ -436,99 +454,114 @@ document.addEventListener("DOMContentLoaded", function () {
                 "resultadoAvaliacaoInternetSemCiladas",
                 JSON.stringify(resultado)
             );
+
         } catch (erro) {
-            console.warn("Não foi possível salvar o resultado neste navegador:", erro);
+            console.warn(
+                "Não foi possível salvar o resultado neste navegador:",
+                erro
+            );
         }
 
-        // Levo a tela até o resultado para facilitar a visualização.
+        // Levo o participante até o resultado.
         if (resultadoAvaliacao) {
-            resultadoAvaliacao.scrollIntoView({ behavior: "smooth", block: "center" });
+            resultadoAvaliacao.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
         }
     }
 
 
-    // -----------------------------------------------------
+    // =====================================================
     // BOTÃO: PRÓXIMA PERGUNTA
-    // -----------------------------------------------------
+    // =====================================================
 
     if (botaoProxima) {
         botaoProxima.addEventListener("click", function () {
 
-            // Não avanço enquanto a pergunta atual não tiver resposta.
+            // Só avanço depois que a pessoa responder.
             if (!perguntaRespondida) {
                 return;
             }
 
             perguntaAtual++;
 
-            // Se ainda houver perguntas, mostro a próxima.
+            // Exibo a próxima pergunta ou finalizo a avaliação.
             if (perguntaAtual < perguntas.length) {
                 mostrarPergunta();
+
             } else {
-                // Quando todas forem respondidas, calculo o resultado.
                 finalizarAvaliacao();
             }
         });
     }
 
 
-    // -----------------------------------------------------
+    // =====================================================
     // BOTÃO: REFAZER AVALIAÇÃO
-    // -----------------------------------------------------
+    // =====================================================
 
     if (botaoRefazer) {
         botaoRefazer.addEventListener("click", function () {
 
-            // Volto para a primeira pergunta e zero a pontuação.
+            // Reinicio a avaliação e zero os acertos.
             perguntaAtual = 0;
             acertosAvaliacao = 0;
             perguntaRespondida = false;
 
-            // Escondo o resultado e volto a mostrar as perguntas.
+            // Escondo o resultado.
             if (resultadoAvaliacao) {
                 resultadoAvaliacao.hidden = true;
             }
 
+            // Mostro novamente as perguntas.
             if (painelAvaliacao) {
                 painelAvaliacao.hidden = false;
             }
 
-            // Limpo o nome digitado anteriormente para evitar confusão.
+            // Limpo o nome digitado anteriormente.
             if (campoNomeCertificado) {
                 campoNomeCertificado.value = "";
             }
 
             mostrarPergunta();
 
+            // Volto para o início da avaliação.
             if (painelAvaliacao) {
-                painelAvaliacao.scrollIntoView({ behavior: "smooth", block: "start" });
+                painelAvaliacao.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
             }
         });
     }
 
-
+    // A próxima parte continua com a emissão do certificado.
     // =====================================================
-    // 4. EMISSÃO DO CERTIFICADO PROFISSIONAL COM QR CODE
+    // 4. EMISSÃO DO CERTIFICADO COM QR CODE
     // =====================================================
 
-    // O botão só aparece para quem atingiu a nota mínima da avaliação.
+    // Libero a emissão somente para quem foi aprovado.
     if (botaoCertificado) {
+
         botaoCertificado.addEventListener("click", function () {
 
-            // Recupero o nome digitado no campo que aparece na própria página.
+            // Recupero o nome digitado pelo participante.
             const campoNome = document.querySelector("#nomeCertificado");
             const nome = campoNome ? campoNome.value.trim() : "";
 
-            // Não gero o certificado se o campo estiver vazio.
+            // Verifico se o nome foi preenchido.
             if (!nome) {
                 alert("Digite seu nome completo para emitir o certificado.");
+
                 if (campoNome) {
                     campoNome.focus();
                 }
+
                 return;
             }
 
-            // Também confiro se o participante realmente foi aprovado.
+            // Confiro novamente se o participante alcançou a nota mínima.
             const aproveitamento = Math.round(
                 (acertosAvaliacao / perguntas.length) * 100
             );
@@ -538,8 +571,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            // Escapo os caracteres especiais antes de inserir o nome no HTML.
+            // Protejo o nome antes de inserir no HTML.
             const nomeSeguro = nome.replace(/[&<>"']/g, function (caractere) {
+
                 const caracteres = {
                     "&": "&amp;",
                     "<": "&lt;",
@@ -547,16 +581,15 @@ document.addEventListener("DOMContentLoaded", function () {
                     '"': "&quot;",
                     "'": "&#39;"
                 };
+
                 return caracteres[caractere];
             });
 
-            // Registro a data e crio um código de identificação para este certificado.
+            // Registro a data e crio um número para o certificado.
             const dataEmissao = new Date().toLocaleDateString("pt-BR");
             const numeroCertificado = "ISC-" + Date.now().toString().slice(-10);
 
-            // Preparo as informações que serão lidas quando o QR Code for escaneado.
-            // Nesta versão, o QR Code mostra os dados; ele ainda não valida o certificado online.
-            // Eu mantenho no QR Code os dados essenciais para facilitar a leitura.
+            // Organizo as informações que serão colocadas no QR Code.
             const dadosQR = [
                 "INTERNET SEM CILADAS",
                 "Certificado de conclusao",
@@ -566,34 +599,38 @@ document.addEventListener("DOMContentLoaded", function () {
                 "ID: " + numeroCertificado
             ].join("\n");
 
-            // Abro uma nova janela para montar o certificado em uma página separada.
+            // Abro uma nova página para montar o certificado.
             const janelaCertificado = window.open("", "_blank");
 
+            // Aviso caso o navegador bloqueie a nova janela.
             if (!janelaCertificado) {
                 alert("O navegador bloqueou a nova janela. Permita pop-ups para este site e tente novamente.");
                 return;
             }
 
-            // Transformo os dados do QR Code em uma string segura para o JavaScript da nova página.
+            // Preparo os dados para inserir no JavaScript da nova página.
             const dadosQREscapados = JSON.stringify(dadosQR)
                 .replace(/</g, "\\u003c")
                 .replace(/>/g, "\\u003e")
                 .replace(/&/g, "\\u0026");
 
-            // Escrevo o certificado com a identidade visual azul-marinho e azul-ciano do curso.
+            // Escrevo o conteúdo visual do certificado.
             janelaCertificado.document.write(`
                 <!DOCTYPE html>
                 <html lang="pt-BR">
+
                 <head>
                     <meta charset="UTF-8">
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
                     <title>Certificado - Internet sem Ciladas</title>
 
-                    <!-- Biblioteca externa usada para desenhar o QR Code. -->
+                    <!-- Carrego a biblioteca responsável pelo QR Code. -->
                     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>
 
                     <style>
-                        /* Preparo a página para impressão em A4 na horizontal. */
+
+                        /* Configuro a impressão em formato A4 horizontal. */
                         @page {
                             size: A4 landscape;
                             margin: 0;
@@ -611,7 +648,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             color: #17365d;
                         }
 
-                        /* Esta é a moldura principal do certificado. */
+                        /* Crio a moldura principal do certificado. */
                         .certificado {
                             width: min(100%, 1180px);
                             min-height: 720px;
@@ -635,7 +672,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             border-radius: 10px;
                         }
 
-                        /* Apresento a marca do projeto no alto do documento. */
+                        /* Apresento a identidade visual do projeto. */
                         .marca {
                             color: #17365d;
                             font-size: 17px;
@@ -660,7 +697,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             font-size: 18px;
                         }
 
-                        /* Dou destaque ao nome de quem concluiu o minicurso. */
+                        /* Destaco o nome do participante. */
                         .nome-participante {
                             display: inline-block;
                             max-width: 100%;
@@ -685,7 +722,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             color: #17365d;
                         }
 
-                        /* Organizo os dados de aproveitamento, acertos e data. */
+                        /* Organizo os dados da conclusão do curso. */
                         .informacoes {
                             display: grid;
                             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -712,7 +749,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             letter-spacing: 0.5px;
                         }
 
-                        /* Reservo a parte inferior para as três assinaturas e o QR Code. */
+                        /* Reservo o rodapé para assinaturas e QR Code. */
                         .rodape-certificado {
                             display: grid;
                             grid-template-columns: minmax(0, 1fr) 132px;
@@ -744,6 +781,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             text-align: center;
                         }
 
+                        /* Padronizo o espaço das assinaturas. */
                         .assinatura-manuscrita,
                         .assinatura-participante {
                             position: relative;
@@ -762,7 +800,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             line-height: 1;
                         }
 
-                        /* Linha reta, na mesma altura, nas três assinaturas. */
+                        /* Desenho uma linha para cada assinatura. */
                         .assinatura-manuscrita::after,
                         .assinatura-participante::after {
                             content: "";
@@ -787,16 +825,14 @@ document.addEventListener("DOMContentLoaded", function () {
                             margin-top: 0;
                         }
 
-
                         .assinatura strong {
-                            display: block;
                             margin-bottom: 3px;
                             color: #17365d;
                             font-size: 11px;
                             overflow-wrap: anywhere;
                         }
 
-                        /* Uso uma fonte cursiva para representar visualmente as assinaturas dos responsáveis. */
+                        /* Apresento os nomes dos responsáveis pelo projeto. */
                         .assinatura-manuscrita {
                             display: block;
                             width: 100%;
@@ -813,6 +849,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             white-space: nowrap;
                         }
 
+                        /* Preparo a área para a assinatura do participante. */
                         .assinatura-participante {
                             display: block;
                             width: 100%;
@@ -849,12 +886,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             font-size: 9px;
                         }
 
-                        @media print {
-                            .controles-assinatura {
-                                display: none !important;
-                            }
-                        }
-
+                        /* Organizo a área do QR Code. */
                         .area-qr {
                             width: 132px;
                             min-width: 132px;
@@ -909,6 +941,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             font-size: 9px;
                         }
 
+                        /* Estilizo o botão de impressão. */
                         .botao-imprimir {
                             display: block;
                             margin: 22px auto;
@@ -926,8 +959,9 @@ document.addEventListener("DOMContentLoaded", function () {
                             background: #05699f;
                         }
 
-                        /* Na impressão, retiro o fundo externo e o botão. */
+                        /* Ajusto o certificado para impressão em A4. */
                         @media print {
+
                             @page {
                                 size: A4 landscape;
                                 margin: 0;
@@ -1013,7 +1047,6 @@ document.addEventListener("DOMContentLoaded", function () {
                                 transform: none !important;
                             }
 
-
                             .assinatura-manuscrita {
                                 min-height: 10mm;
                                 font-size: 15pt;
@@ -1058,8 +1091,9 @@ document.addEventListener("DOMContentLoaded", function () {
                             }
                         }
 
-                        /* Em telas pequenas, deixo os dados do rodapé empilhados. */
+                        /* Adapto o certificado para celulares. */
                         @media screen and (max-width: 700px) {
+
                             body {
                                 padding: 8px;
                             }
@@ -1105,8 +1139,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             }
                         }
 
-
-                        /* Eu alinho as três assinaturas na mesma altura, sem inclinar as linhas. */
+                        /* Alinho as três assinaturas na mesma altura. */
                         .grade-assinaturas {
                             align-items: end;
                         }
@@ -1150,6 +1183,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         }
 
                         @media print {
+
                             .grade-assinaturas .assinatura-manuscrita,
                             .grade-assinaturas .assinatura-participante {
                                 height: 48px;
@@ -1157,22 +1191,31 @@ document.addEventListener("DOMContentLoaded", function () {
                                 margin-bottom: 5px;
                                 transform: none !important;
                             }
+
+                            .controles-assinatura {
+                                display: none !important;
+                            }
                         }
 
                     </style>
                 </head>
 
                 <body>
+
                     <main class="certificado">
+
                         <div class="linha-superior"></div>
 
-                        <!-- Identificação visual do minicurso. -->
-                        <div class="marca">🛡️ INTERNET <span>SEM CILADAS</span></div>
+                        <!-- Mostro a identidade visual do meu projeto. -->
+                        <div class="marca">
+                            🛡️ INTERNET <span>SEM CILADAS</span>
+                        </div>
 
                         <h1>CERTIFICADO DE CONCLUSÃO</h1>
+
                         <p class="introducao">Certificamos que</p>
 
-                        <!-- Nome informado pelo participante no site. -->
+                        <!-- Apresento o nome do participante. -->
                         <div class="nome-participante">${nomeSeguro}</div>
 
                         <p class="descricao">
@@ -1182,222 +1225,407 @@ document.addEventListener("DOMContentLoaded", function () {
                             e a segurança no uso da Internet.
                         </p>
 
+                        <!-- Apresento os dados da avaliação. -->
                         <div class="informacoes">
-                            <div><strong>APROVEITAMENTO</strong><br>${aproveitamento}%</div>
-                            <div><strong>QUESTÕES CORRETAS</strong><br>${acertosAvaliacao} de ${perguntas.length}</div>
-                            <div><strong>DATA DE EMISSÃO</strong><br>${dataEmissao}</div>
+
+                            <div>
+                                <strong>APROVEITAMENTO</strong><br>
+                                ${aproveitamento}%
+                            </div>
+
+                            <div>
+                                <strong>QUESTÕES CORRETAS</strong><br>
+                                ${acertosAvaliacao} de ${perguntas.length}
+                            </div>
+
+                            <div>
+                                <strong>DATA DE EMISSÃO</strong><br>
+                                ${dataEmissao}
+                            </div>
+
                         </div>
 
                         <div class="rodape-certificado">
+
+                            <!-- Identifico os responsáveis pelo projeto. -->
                             <div class="grade-assinaturas">
+
                                 <div class="assinatura">
-                                    <span class="assinatura-manuscrita" aria-label="Assinatura representativa de Valdir Barboza Sales">Valdir Sales</span>
+
+                                    <span class="assinatura-manuscrita">
+                                        Valdir Sales
+                                    </span>
+
                                     <strong>Valdir Barboza Sales</strong>
+
                                     <span>Responsável pelo projeto</span>
+
                                 </div>
 
                                 <div class="assinatura">
-                                    <span class="assinatura-manuscrita" aria-label="Assinatura representativa de Joselia de Paula Dias Sales">Joselia Sales</span>
+
+                                    <span class="assinatura-manuscrita">
+                                        Joselia Sales
+                                    </span>
+
                                     <strong>Joselia de Paula Dias Sales</strong>
+
                                     <span>Responsável pelo projeto</span>
+
                                 </div>
 
                                 <div class="assinatura">
-                                    <canvas id="assinaturaParticipante" class="assinatura-participante" width="480" height="96" aria-label="Área opcional para o participante desenhar sua assinatura"></canvas>
+
+                                    <!-- Reservo espaço para a assinatura do participante. -->
+                                    <canvas
+                                        id="assinaturaParticipante"
+                                        class="assinatura-participante"
+                                        width="480"
+                                        height="96"
+                                        aria-label="Área opcional para o participante desenhar sua assinatura">
+                                    </canvas>
+
                                     <div class="controles-assinatura" id="controlesAssinatura">
-                                        <button type="button" id="limparAssinatura">Limpar</button>
-                                        <button type="button" id="semAssinatura">Continuar sem assinar</button>
+
+                                        <button type="button" id="limparAssinatura">
+                                            Limpar
+                                        </button>
+
+                                        <button type="button" id="semAssinatura">
+                                            Continuar sem assinar
+                                        </button>
+
                                     </div>
+
                                     <strong>Participante</strong>
-                                    <span id="statusAssinatura">Assinatura opcional — desenhe acima</span>
+
+                                    <span id="statusAssinatura">
+                                        Assinatura opcional — desenhe acima
+                                    </span>
+
                                 </div>
+
                             </div>
 
-                            <!-- O QR Code será criado neste espaço. -->
+                            <!-- Reservo o espaço para o QR Code. -->
                             <div class="area-qr">
-                                <div id="qrcode" aria-label="QR Code com os dados do certificado"></div>
-                                <span class="texto-qr">Escaneie para consultar os dados do certificado</span>
-                                <span class="status-qr" id="statusQr">QR Code em preparação</span>
+
+                                <div
+                                    id="qrcode"
+                                    aria-label="QR Code com os dados do certificado">
+                                </div>
+
+                                <span class="texto-qr">
+                                    Escaneie para consultar os dados do certificado
+                                </span>
+
+                                <span class="status-qr" id="statusQr">
+                                    QR Code em preparação
+                                </span>
+
                             </div>
+
                         </div>
 
+                        <!-- Identifico o número do certificado. -->
                         <div class="numero-certificado">
                             Identificação: ${numeroCertificado}
                         </div>
+
                     </main>
 
+                    <!-- Permito imprimir ou salvar o certificado em PDF. -->
                     <button class="botao-imprimir" id="botaoImprimir" type="button">
-                        Imprimir ou salvar certificado em PDF
+                        Preparando certificado...
                     </button>
 
                     <script>
+
                         // Recebo os dados preparados na página principal.
                         const dadosDoCertificado = ${dadosQREscapados};
 
-                        // Preparo a área para o participante desenhar a própria assinatura, se desejar.
+                        // Localizo a área de assinatura.
                         const telaAssinatura = document.getElementById("assinaturaParticipante");
+
                         const contextoAssinatura = telaAssinatura.getContext("2d");
+
                         const botaoLimparAssinatura = document.getElementById("limparAssinatura");
+
                         const botaoSemAssinatura = document.getElementById("semAssinatura");
+
                         const statusAssinatura = document.getElementById("statusAssinatura");
+
                         let desenhando = false;
                         let participanteAssinou = false;
 
+                        // Configuro o traço da assinatura.
                         contextoAssinatura.strokeStyle = "#17365d";
                         contextoAssinatura.lineWidth = 3;
                         contextoAssinatura.lineCap = "round";
                         contextoAssinatura.lineJoin = "round";
 
+                        // Calculo a posição do toque ou do mouse.
                         function posicaoDoToque(evento) {
+
                             const retangulo = telaAssinatura.getBoundingClientRect();
-                            const toque = evento.touches ? evento.touches[0] : evento;
+
                             return {
-                                x: (toque.clientX - retangulo.left) * (telaAssinatura.width / retangulo.width),
-                                y: (toque.clientY - retangulo.top) * (telaAssinatura.height / retangulo.height)
+                                x: (evento.clientX - retangulo.left) *
+                                    (telaAssinatura.width / retangulo.width),
+
+                                y: (evento.clientY - retangulo.top) *
+                                    (telaAssinatura.height / retangulo.height)
                             };
                         }
 
+                        // Inicio o desenho da assinatura.
                         function iniciarAssinatura(evento) {
+
                             evento.preventDefault();
+
                             desenhando = true;
+
                             const ponto = posicaoDoToque(evento);
+
                             contextoAssinatura.beginPath();
+
                             contextoAssinatura.moveTo(ponto.x, ponto.y);
                         }
 
+                        // Desenho a assinatura conforme o movimento.
                         function desenharAssinatura(evento) {
+
                             if (!desenhando) return;
+
                             evento.preventDefault();
+
                             const ponto = posicaoDoToque(evento);
+
                             contextoAssinatura.lineTo(ponto.x, ponto.y);
+
                             contextoAssinatura.stroke();
+
                             participanteAssinou = true;
-                            statusAssinatura.textContent = "Assinatura do participante registrada";
+
+                            statusAssinatura.textContent =
+                                "Assinatura do participante registrada";
                         }
 
+                        // Finalizo o desenho.
                         function finalizarAssinatura() {
                             desenhando = false;
                         }
 
+                        // Configuro os movimentos do mouse e do toque.
                         telaAssinatura.addEventListener("pointerdown", iniciarAssinatura);
+
                         telaAssinatura.addEventListener("pointermove", desenharAssinatura);
+
                         telaAssinatura.addEventListener("pointerup", finalizarAssinatura);
+
                         telaAssinatura.addEventListener("pointerleave", finalizarAssinatura);
+
                         telaAssinatura.addEventListener("pointercancel", finalizarAssinatura);
 
-                        // Permito apagar o desenho e fazer uma nova assinatura.
+                        // Permito apagar e refazer a assinatura.
                         botaoLimparAssinatura.addEventListener("click", function () {
-                            contextoAssinatura.clearRect(0, 0, telaAssinatura.width, telaAssinatura.height);
+
+                            contextoAssinatura.clearRect(
+                                0,
+                                0,
+                                telaAssinatura.width,
+                                telaAssinatura.height
+                            );
+
                             participanteAssinou = false;
-                            statusAssinatura.textContent = "Assinatura opcional — desenhe acima";
+
+                            statusAssinatura.textContent =
+                                "Assinatura opcional — desenhe acima";
                         });
 
-                        // O participante pode escolher explicitamente não assinar.
+                        // Permito continuar sem assinatura.
                         botaoSemAssinatura.addEventListener("click", function () {
-                            contextoAssinatura.clearRect(0, 0, telaAssinatura.width, telaAssinatura.height);
+
+                            contextoAssinatura.clearRect(
+                                0,
+                                0,
+                                telaAssinatura.width,
+                                telaAssinatura.height
+                            );
+
                             participanteAssinou = false;
-                            statusAssinatura.textContent = "Participante optou por não assinar";
+
+                            statusAssinatura.textContent =
+                                "Participante optou por não assinar";
                         });
 
-                        // Só habilito a impressão depois de gerar o QR Code.
+                        // Localizo o botão de impressão.
                         const botaoImprimir = document.getElementById("botaoImprimir");
+
+                        // Inicio o botão bloqueado enquanto preparo o QR Code.
                         botaoImprimir.disabled = true;
+
+                        // Atualizo a mensagem de carregamento.
                         botaoImprimir.textContent = "Preparando certificado...";
 
+                        // Preparo o QR Code e libero a impressão.
                         function prepararCertificado() {
+
                             const statusQr = document.getElementById("statusQr");
+
                             const areaQr = document.getElementById("qrcode");
 
-                            function gerarQrCode() {
-                                if (typeof QRCode === "undefined") {
-                                    if (statusQr) {
-                                        statusQr.textContent = "Não foi possível gerar o QR Code";
-                                        statusQr.style.color = "#b54747";
-                                    }
-                                    botaoImprimir.disabled = false;
-                                    botaoImprimir.textContent = "Imprimir ou salvar em PDF";
-                                    alert("Não foi possível carregar a biblioteca do QR Code. Confira sua conexão com a internet e atualize a página.");
-                                    return;
+                            // Verifico se a biblioteca está disponível.
+                            if (typeof QRCode === "undefined") {
+
+                                if (statusQr) {
+                                    statusQr.textContent = "Não foi possível gerar o QR Code";
+
+                                    statusQr.style.color = "#b54747";
                                 }
 
-                                areaQr.innerHTML = "";
+                                // Não deixo o botão travado se a biblioteca falhar.
+                                botaoImprimir.disabled = false;
 
-                                // Gero o QR Code com os dados de identificação do certificado.
-                                new QRCode(areaQr, {
-                                    text: dadosDoCertificado,
-                                    width: 104,
-                                    height: 104,
-                                    colorDark: "#17365d",
-                                    colorLight: "#ffffff",
-                                    correctLevel: QRCode.CorrectLevel.M
-                                });
+                                botaoImprimir.textContent =
+                                    "Imprimir ou salvar em PDF";
 
-                                // Confirmo que a biblioteca desenhou a imagem ou o canvas.
-                                setTimeout(function () {
-                                    const qrRenderizado = areaQr.querySelector("canvas, img");
-                                    if (!qrRenderizado) {
-                                        if (statusQr) {
-                                            statusQr.textContent = "Falha ao gerar o QR Code";
-                                            statusQr.style.color = "#b54747";
-                                        }
-                                        botaoImprimir.disabled = false;
-                                        botaoImprimir.textContent = "Imprimir ou salvar em PDF";
-                                        alert("O QR Code não foi renderizado. Tente atualizar a página antes de imprimir.");
-                                        return;
-                                    }
-
-                                    if (statusQr) {
-                                        statusQr.textContent = "QR Code gerado";
-                                    }
-                                    botaoImprimir.disabled = false;
-                                    botaoImprimir.textContent = "Imprimir ou salvar em PDF";
-                                }, 350);
-                            }
-
-                            if (typeof QRCode !== "undefined") {
-                                gerarQrCode();
                                 return;
                             }
 
-                            // Se o primeiro endereço da biblioteca falhar, tento um CDN alternativo.
+                            try {
+
+                                // Limpo a área antes de gerar o código.
+                                areaQr.innerHTML = "";
+
+                                // Gero o QR Code com os dados do certificado.
+                                new QRCode(areaQr, {
+
+                                    text: dadosDoCertificado,
+
+                                    width: 104,
+
+                                    height: 104,
+
+                                    colorDark: "#17365d",
+
+                                    colorLight: "#ffffff",
+
+                                    correctLevel: QRCode.CorrectLevel.M
+
+                                });
+
+                                // Verifico se o QR Code apareceu.
+                                setTimeout(function () {
+
+                                    const qrRenderizado =
+                                        areaQr.querySelector("canvas, img");
+
+                                    if (!qrRenderizado) {
+
+                                        statusQr.textContent =
+                                            "Falha ao gerar o QR Code";
+
+                                        statusQr.style.color = "#b54747";
+
+                                    } else {
+
+                                        statusQr.textContent =
+                                            "QR Code gerado";
+                                    }
+
+                                    // Libero o botão de impressão.
+                                    botaoImprimir.disabled = false;
+
+                                    botaoImprimir.textContent =
+                                        "Imprimir ou salvar em PDF";
+
+                                }, 350);
+
+                            } catch (erro) {
+
+                                // Informo quando ocorre algum problema.
+                                console.error("Erro ao gerar QR Code:", erro);
+
+                                statusQr.textContent = "Erro ao gerar QR Code";
+
+                                statusQr.style.color = "#b54747";
+
+                                botaoImprimir.disabled = false;
+
+                                botaoImprimir.textContent =
+                                    "Imprimir ou salvar em PDF";
+                            }
+                        }
+
+                        // Carrego a biblioteca alternativa se necessário.
+                        function carregarQRCode() {
+
+                            if (typeof QRCode !== "undefined") {
+                                prepararCertificado();
+                                return;
+                            }
+
                             const alternativa = document.createElement("script");
-                            alternativa.src = "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js";
-                            alternativa.onload = gerarQrCode;
-                            alternativa.onerror = gerarQrCode;
+
+                            alternativa.src =
+                                "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js";
+
+                            alternativa.onload = prepararCertificado;
+
+                            alternativa.onerror = function () {
+
+                                const statusQr =
+                                    document.getElementById("statusQr");
+
+                                statusQr.textContent =
+                                    "Falha ao carregar a biblioteca do QR Code";
+
+                                statusQr.style.color = "#b54747";
+
+                                botaoImprimir.disabled = false;
+
+                                botaoImprimir.textContent =
+                                    "Imprimir ou salvar em PDF";
+                            };
+
                             document.head.appendChild(alternativa);
                         }
 
-                        // Se a biblioteca já carregou, preparo o certificado.
-                        if (document.readyState === "complete") {
-                            prepararCertificado();
-                        } else {
-                            window.addEventListener("load", prepararCertificado);
-                        }
+                        // Inicio o carregamento sem depender do evento window.load.
+                        carregarQRCode();
 
-                        // Abro a janela de impressão somente quando o botão for clicado.
+                        // Abro a janela de impressão quando o botão for clicado.
                         botaoImprimir.addEventListener("click", function () {
+
                             window.print();
+
                         });
+
                     <\/script>
+
                 </body>
                 </html>
             `);
 
             // Finalizo a montagem da página do certificado.
             janelaCertificado.document.close();
+
         });
     }
+    // =====================================================
+    // 5. AVALIAÇÕES COMPARTILHADAS
+    // =====================================================
 
-
-    // O formulário de opinião e as avaliações públicas são tratados
-    // pelo arquivo avaliacoes-compartilhadas.js, conectado ao banco on-line.
+    // Meu formulário de opinião é controlado pelo arquivo
+    // avaliacoes-compartilhadas.js, conectado ao banco on-line.
 
 
     // =====================================================
     // 6. INICIALIZAÇÃO DA AVALIAÇÃO
     // =====================================================
 
-    // Quando a página abre, mostro a primeira pergunta do minicurso.
+    // Quando a página abre, mostro a primeira pergunta.
     if (painelAvaliacao && perguntas.length > 0) {
         mostrarPergunta();
     }
