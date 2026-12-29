@@ -1494,3 +1494,18 @@ footer small {
     .resumo-opinioes { grid-template-columns: 1fr 1fr; }
     .cabecalho-opinioes { align-items: flex-start; }
 }
+
+/* Eu organizo a data e o horário abaixo do comentário de cada avaliação. */
+.opiniao-data-hora {
+    /* Faço a informação aparecer em uma linha separada. */
+    display: block;
+
+    /* Adiciono um pequeno espaço entre o comentário e a data. */
+    margin-top: 10px;
+
+    /* Utilizo uma cor mais suave para não chamar mais atenção que o comentário. */
+    color: var(--texto-suave);
+
+    /* Deixo o texto um pouco menor para manter o visual organizado. */
+    font-size: .82rem;
+}
